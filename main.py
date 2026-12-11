@@ -1,33 +1,18 @@
-
-import subprocess
+import os
 import sys
-import time
 import webbrowser
-import socket
-from pathlib import Path
+from threading import Timer
 
-BASE_DIR = Path(__file__).resolve().parent
-URL = "http://127.0.0.1:8000/"
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
-print("Starting ShopEase Project...")
+from django.core.management import execute_from_command_line
 
-server = subprocess.Popen(
-    [sys.executable, "manage.py", "runserver"],
-    cwd=BASE_DIR
-)
 
-for _ in range(30):
-    try:
-        with socket.create_connection(("127.0.0.1", 8000), timeout=1):
-            break
-    except OSError:
-        time.sleep(1)
+def open_browser():
+    webbrowser.open("http://127.0.0.1:8000/")
 
-webbrowser.open(URL)
 
-print("ShopEase opened in your browser!")
-
-try:
-    server.wait()
-except KeyboardInterrupt:
-    server.terminate()
+if __name__ == "__main__":
+    Timer(2, open_browser).start()
+    sys.argv = ["manage.py", "runserver"]
+    execute_from_command_line(sys.argv)
