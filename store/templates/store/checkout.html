@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopEase</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f8;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #7028f5, #ed0ca7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #7028f5;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .page-title { margin-bottom: 25px; }
+        .page-title h1 { margin-bottom: 8px; font-size: 30px; }
+        .page-title p { color: #777; margin-top: 0; }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            margin-bottom: 22px;
+        }
+
+        h2 { margin-top: 0; font-size: 21px; }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 17px 0;
+            color: #555;
+        }
+
+        .summary-row strong { color: #333; }
+        .discount { color: #168a4a !important; }
+
+        .final-total {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #7028f5;
+        }
+
+        .coupon-box {
+            background: #faf7ff;
+            border: 1px dashed #b99aff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .coupon-box h3 { margin-top: 0; }
+
+        input:not([type="radio"]), textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            margin-bottom: 17px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus { border-color: #7028f5; }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .apply-btn { background: #7028f5; color: white; }
+
+        .remove-btn {
+            background: #ffe9ef;
+            color: #e83e70;
+            margin-left: 5px;
+        }
+
+        .place-order {
+            width: 100%;
+            background: linear-gradient(90deg, #7028f5, #ed0ca7);
+            color: white;
+            padding: 16px;
+            font-size: 17px;
+            margin-top: 10px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+        }
+
+        .success { background: #e9f8ef; color: #168a4a; }
+        .error { background: #fff0f0; color: #d93030; }
+        .info { background: #edf4ff; color: #2463b5; }
+
+        .coupon-applied {
+            color: #168a4a;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .secure {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #7028f5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #d9c9ff;
+            background: #faf7ff;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #7028f5;
+        }
+
+        .payment-option span {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .payment-note {
+            font-size: 13px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 750px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            header { padding: 15px; }
+            .page-title h1 { font-size: 25px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ShopEase</div>
+    <a href="{% url 'home' %}">Continue Shopping</a>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h1>🛒 Secure Checkout</h1>
+        <p>Complete your details and place your order.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% elif message.tags == 'info' %}info{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if error %}
+        <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    <div class="checkout-layout">
+
+        <!-- CUSTOMER DETAILS -->
+        <div>
+            <div class="card">
+                <h2>👤 Customer Details</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <label>Customer Name</label>
+                    <input
+                        type="text"
+                        name="customer_name"
+                        placeholder="Enter your full name"
+                        value="{{ request.user.get_full_name|default:request.user.username }}"
+                        required
+                    >
+
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value="{{ request.user.email }}"
+                        required
+                    >
+
+                    <label>Delivery Address</label>
+                    <textarea
+                        name="address"
+                        rows="4"
+                        placeholder="Enter your complete delivery address"
+                        required
+                    ></textarea>
+
+                    <!-- PAYMENT METHOD -->
+                    <h2>💳 Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="COD"
+                            checked
+                            required
+                        >
+                        <span>💵 Cash on Delivery (COD)</span>
+                    </label>
+
+                    <p class="payment-note">
+                        Pay your order amount when the product is delivered to your doorstep.
+                    </p>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="place_order"
+                        class="place-order">
+                        Place Order →
+                    </button>
+
+                </form>
+
+                <p class="secure">
+                    🔒 Your order details are submitted securely.
+                </p>
+            </div>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div>
+            <div class="card">
+
+                <h2>📦 Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Original Amount</span>
+                    <strong>₹{{ total|floatformat:2 }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong class="discount">
+                        - ₹{{ discount|floatformat:2 }}
+                    </strong>
+                </div>
+
+                {% if applied_coupon %}
+                    <p class="coupon-applied">
+                        ✓ Coupon Applied: {{ applied_coupon }}
+                    </p>
+                {% endif %}
+
+                <div class="summary-row final-total">
+                    <span>Final Amount</span>
+                    <span>₹{{ final_total|floatformat:2 }}</span>
+                </div>
+
+                <!-- COUPON SECTION -->
+                <div class="coupon-box">
+
+                    <h3>🎟️ Apply Coupon</h3>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <label>Coupon Code</label>
+
+                        <input
+                            type="text"
+                            name="coupon_code"
+                            placeholder="Example: Welcome 10"
+                            value="{{ applied_coupon|default:'' }}"
+                        >
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="apply_coupon"
+                            class="apply-btn">
+                            Apply Coupon
+                        </button>
+
+                        {% if applied_coupon %}
+                            <button
+                                type="submit"
+                                name="action"
+                                value="remove_coupon"
+                                class="remove-btn">
+                                Remove
+                            </button>
+                        {% endif %}
+
+                    </form>
+                </div>
+            </div>
+
+            <a class="back-link" href="{% url 'cart' %}">
+                ← Back to My Cart
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <strong>ShopEase</strong>
+    <p>Online Shopping Made Easy</p>
+    <small>© 2026 ShopEase. All Rights Reserved.</small>
+</footer>
+
+</body>
+</html>

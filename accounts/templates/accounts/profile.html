@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - My Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        header {
+            background: #2874f0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2874f0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #2874f0;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1557c0;
+        }
+
+        .message {
+            padding: 12px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2874f0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛍️ ShopEase</h1>
+    <p>My Account Profile</p>
+</header>
+
+<div class="container">
+
+    <h2>👤 My Profile</h2>
+    <p style="text-align:center;">
+        Update your personal information
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text"
+               value="{{ request.user.username }}"
+               disabled>
+
+        <label>First Name</label>
+        <input type="text"
+               name="first_name"
+               value="{{ request.user.first_name }}">
+
+        <label>Last Name</label>
+        <input type="text"
+               name="last_name"
+               value="{{ request.user.last_name }}">
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               value="{{ request.user.email }}">
+
+        <label>Phone Number</label>
+        <input type="text"
+               name="phone"
+               value="{{ profile.phone }}">
+
+        <label>Address</label>
+        <textarea name="address" rows="3">{{ profile.address }}</textarea>
+
+        <label>City</label>
+        <input type="text"
+               name="city"
+               value="{{ profile.city }}">
+
+        <label>PIN Code</label>
+        <input type="text"
+               name="pincode"
+               value="{{ profile.pincode }}">
+
+        <button type="submit">
+            Save Profile
+        </button>
+    </form>
+
+    <a class="back" href="/">
+        ← Back to Shopping
+    </a>
+
+</div>
+
+</body>
+</html>
