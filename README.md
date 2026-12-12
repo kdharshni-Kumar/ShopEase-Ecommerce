@@ -1,20 +1,27 @@
 # 🛍️ ShopEase – E-Commerce Web Application
 
 <p align="center">
+  <strong>A Django-Powered Online Shopping Platform</strong>
+  <br>
+  A modern, full-stack e-commerce application built using Python and Django.
+</p>
 
-**A Django-Powered Online Shopping Platform**
-
-A modern e-commerce web application designed to provide a smooth and user-friendly online shopping experience.
-
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.15-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Django-6.1-darkgreen?logo=django" alt="Django">
+  <img src="https://img.shields.io/badge/Database-SQLite-blue" alt="SQLite">
+  <img src="https://img.shields.io/badge/Status-Completed-success" alt="Status">
 </p>
 
 ---
 
 ## 📌 Project Overview
 
-ShopEase is a full-stack E-Commerce Web Application developed using Python and Django. It provides a complete online shopping experience where customers can explore products, manage their shopping carts, place orders, track purchases, and manage their profiles.
+ShopEase is a full-stack E-Commerce Web Application developed using Python and Django.
 
-The application also includes an administration system and a Sales Analytics Dashboard to monitor business performance.
+It provides customers with a convenient online shopping experience, including product browsing, searching, shopping cart management, wishlist, checkout, order tracking, and customer profile management.
+
+The application also includes an administration system and a Sales Analytics Dashboard to monitor business performance, revenue, orders, and top-selling products.
 
 ## ✨ Key Features
 
@@ -29,13 +36,14 @@ The application also includes an administration system and a Sales Analytics Das
 - Product Search and Category Filtering
 - Product Details
 - Shopping Cart Management
+- Product Size and Color Selection
 - Wishlist Management
 - Product Reviews and Ratings
 
 ### 📦 Order Management
-- Secure Checkout
+- Customer Checkout
 - Cash on Delivery (COD)
-- Order Placement and Tracking
+- Order Placement and Status Tracking
 - Order History
 - PDF Invoice Generation
 
@@ -50,6 +58,39 @@ The application also includes an administration system and a Sales Analytics Das
 - Sales Analytics Dashboard
 - Revenue Reports
 - Top-Selling Products Analysis
+- Daily, Monthly, and Yearly Sales Analysis
+
+## 🖥️ Project Screenshots
+
+### 🏠 1. Home Page
+
+<p align="center">
+  <img src="screenshots/home.png" width="100%" alt="ShopEase Home Page">
+</p>
+
+### 📱 2. Product Details
+
+<p align="center">
+  <img src="screenshots/product-details.png" width="100%" alt="Product Details">
+</p>
+
+### 🛒 3. Shopping Cart
+
+<p align="center">
+  <img src="screenshots/cart.png" width="100%" alt="Shopping Cart">
+</p>
+
+### 💳 4. Checkout Page
+
+<p align="center">
+  <img src="screenshots/checkout.png" width="100%" alt="Checkout Page">
+</p>
+
+### 📊 5. Sales Analytics Dashboard
+
+<p align="center">
+  <img src="screenshots/sales-dashboard.png" width="100%" alt="Sales Dashboard">
+</p>
 
 ## 🛠️ Technology Stack
 
@@ -59,57 +100,59 @@ The application also includes an administration system and a Sales Analytics Das
 | Backend Framework | Django |
 | Frontend | HTML, CSS, JavaScript |
 | Database | SQLite |
+| Data Management | Django ORM |
 | PDF Generation | ReportLab |
 | Image Processing | Pillow |
-| Development Environment | Visual Studio Code |
+| Version Control | Git and GitHub |
+| IDE | Visual Studio Code |
 
 ## ⚙️ Installation and Setup
 
 Follow these steps to run the project locally.
 
-**1. Clone the Repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kdharshni-Kumar/ShopEase-Ecommerce.git
 ```
 
-**2. Navigate to the Project Directory**
+### 2. Navigate to the Project Directory
 
 ```bash
 cd ShopEase-Ecommerce
 ```
 
-**3. Install Dependencies**
+### 3. Install Dependencies
 
 ```bash
-pip install django pillow reportlab
+pip install -r requirements.txt
 ```
 
-**4. Apply Database Migrations**
+### 4. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-**5. Create an Admin Account (Optional)**
+### 5. Create an Admin Account (Optional)
 
 ```bash
 python manage.py createsuperuser
 ```
 
-**6. Start the Development Server**
+### 6. Start the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-**7. Open the Application**
+### 7. Open the Application
 
-Visit the following URL in your browser:
+Visit:
 
 http://127.0.0.1:8000/
 
-## 💳 Payment Integration
+## 💳 Payment Method
 
 - Cash on Delivery (COD)
 
@@ -127,8 +170,7 @@ ShopEase-Ecommerce/
 │
 ├── config/
 │   ├── settings.py
-│   ├── urls.py
-│   └── main.py
+│   └── urls.py
 │
 ├── store/
 │   ├── migrations/
@@ -137,8 +179,17 @@ ShopEase-Ecommerce/
 │   ├── views.py
 │   └── urls.py
 │
+├── screenshots/
+│   ├── home.png
+│   ├── product-details.png
+│   ├── cart.png
+│   ├── checkout.png
+│   └── sales-dashboard.png
+│
 ├── media/
+├── main.py
 ├── manage.py
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
@@ -147,10 +198,20 @@ ShopEase-Ecommerce/
 
 - Develop a real-world e-commerce application.
 - Implement Django-based web development concepts.
+- Build user authentication and profile management.
 - Manage products, customers, and orders.
+- Implement shopping cart and wishlist functionality.
 - Generate PDF invoices.
 - Analyze sales and revenue performance.
-- Build a user-friendly shopping interface.
+- Create a user-friendly shopping interface.
+
+## 🚀 Future Enhancements
+
+- Online Payment Gateway Integration
+- Email Notifications
+- Advanced Sales Analytics
+- Product Recommendation System
+- Cloud Deployment
 
 ## 👩‍💻 Developer
 
@@ -160,12 +221,10 @@ GitHub: [kdharshni-Kumar](https://github.com/kdharshni-Kumar)
 
 ## 🔗 Project Repository
 
-[ShopEase – GitHub Repository](https://github.com/kdharshni-Kumar/ShopEase-Ecommerce)
+[ShopEase – E-Commerce Web Application](https://github.com/kdharshni-Kumar/ShopEase-Ecommerce)
 
 ---
 
 <p align="center">
-
-**⭐ ShopEase – Making Online Shopping Simple and Convenient!**
-
+  <strong>⭐ ShopEase – Making Online Shopping Simple and Convenient!</strong>
 </p>
